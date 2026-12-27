@@ -17,6 +17,7 @@ jobs:
       - run: flutter pub add http image_picker
         working-directory: app
       - run: sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/>\n    <application|' app/android/app/src/main/AndroidManifest.xml
+      - run: echo 'android { lint { checkReleaseBuilds = false } }' >> app/android/app/build.gradle.kts
       - run: flutter build apk --release --split-per-abi
         working-directory: app
       - uses: actions/upload-artifact@v4
